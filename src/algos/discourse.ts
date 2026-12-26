@@ -80,7 +80,7 @@ export class manager extends AlgoManager {
             }),
           )
           const likeCount = Number.parseInt(
-            (<any>post.data.thread.post)?.likeCount,
+            (<any>post.data.thread).post?.likeCount,
           )
           likes = likeCount
         } catch (err) {

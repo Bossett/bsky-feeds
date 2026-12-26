@@ -1,7 +1,7 @@
 import { QueryParams } from '../lexicon/types/app/bsky/feed/getFeedSkeleton'
 import { AppContext } from '../config'
 import { AlgoManager } from '../addn/algoManager'
-import { BskyAgent } from '@atproto/api'
+import { AtpAgent } from '@atproto/api'
 import dotenv from 'dotenv'
 import getListMembers from '../addn/getListMembers'
 import setListMembers from '../addn/setListMembers'

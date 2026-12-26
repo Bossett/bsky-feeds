@@ -1,5 +1,5 @@
 import dotenv from 'dotenv'
-import { BskyAgent } from '@atproto/api'
+import { AtpAgent } from '@atproto/api'
 import resolveHandleToDID from '../src/addn/resolveHandleToDID'
 
 const run = async () => {
@@ -9,7 +9,7 @@ const run = async () => {
 
   const password = `${process.env.FEEDGEN_PASSWORD}`
 
-  const agent = new BskyAgent({ service: 'https://bsky.social' })
+  const agent = new AtpAgent({ service: 'https://bsky.social' })
   await agent.login({ identifier: handle, password: password })
 
   const listUri = `${process.argv[2]}`

@@ -5,7 +5,7 @@ import dotenv from 'dotenv'
 import { Post } from '../db/schema'
 import dbClient from '../db/dbClient'
 import { Database } from '../db'
-import { BskyAgent } from '@atproto/api'
+import { AtpAgent } from '@atproto/api'
 
 dotenv.config()
 
@@ -41,7 +41,7 @@ export class manager extends AlgoManager {
 
   public re: RegExp
 
-  constructor(db: Database, agent: BskyAgent) {
+  constructor(db: Database, agent: AtpAgent) {
     super(db, agent)
 
     this.re = new RegExp(`^.*\\btransition\\b.*\\b12 words\\b.*$`, 'ims')

@@ -6,7 +6,7 @@ import batchUpdate from './addn/batchUpdate'
 import { Database } from './db'
 
 import crypto from 'crypto'
-import { BskyAgent } from '@atproto/api'
+import { AtpAgent } from '@atproto/api'
 
 export class FirehoseSubscription extends FirehoseSubscriptionBase {
   public algoManagers: any[]
@@ -20,7 +20,7 @@ export class FirehoseSubscription extends FirehoseSubscriptionBase {
   async _constructor(db: Database, subscriptionEndpoint: string) {
     this.algoManagers = []
 
-    const agent = new BskyAgent({ service: 'https://public.api.bsky.app' })
+    const agent = new AtpAgent({ service: 'https://public.api.bsky.app' })
 
     batchUpdate(agent, 5 * 60 * 1000)
 

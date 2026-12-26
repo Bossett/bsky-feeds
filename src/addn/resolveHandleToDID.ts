@@ -1,9 +1,9 @@
-import { BskyAgent } from '@atproto/api'
+import { AtpAgent } from '@atproto/api'
 import limit from './rateLimit'
 
 export const resolveHandleToDID = async (
   author: string,
-  agent: BskyAgent,
+  agent: AtpAgent,
 ): Promise<string> => {
   return (
     await limit(() =>

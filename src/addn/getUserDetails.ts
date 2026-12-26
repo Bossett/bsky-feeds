@@ -1,4 +1,4 @@
-import { BskyAgent } from '@atproto/api'
+import { AtpAgent } from '@atproto/api'
 import resolveHandleToDID from './resolveHandleToDID'
 
 import { ProfileViewDetailed } from '../lexicon/types/app/bsky/actor/defs'
@@ -18,7 +18,7 @@ let resolvers: Resolver[] = []
 let isBatchExecutionInProgress = false
 let maxRequestChunk = 25
 
-const executeBatch = async (agent: BskyAgent) => {
+const executeBatch = async (agent: AtpAgent) => {
   const currentBatch = batch
   const currentResolvers = resolvers
 
@@ -67,7 +67,7 @@ const executeBatch = async (agent: BskyAgent) => {
 
 export const _getUserDetails = async (
   user: string,
-  agent: BskyAgent,
+  agent: AtpAgent,
 ): Promise<ProfileViewDetailed> => {
   let user_did = ''
 
@@ -102,7 +102,7 @@ const expiryTime = 1000 * 60 * 60 * 3
 
 const getUserDetails = async (
   user: string,
-  agent: BskyAgent,
+  agent: AtpAgent,
 ): Promise<ProfileViewDetailed> => {
   const now = Date.now()
   const expiry = userExpiryMap.get(user)

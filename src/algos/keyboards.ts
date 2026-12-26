@@ -5,7 +5,7 @@ import dotenv from 'dotenv'
 import { Post } from '../db/schema'
 import dbClient from '../db/dbClient'
 
-import { BskyAgent } from '@atproto/api'
+import { AtpAgent } from '@atproto/api'
 import { Database } from '../db'
 
 dotenv.config()
@@ -164,7 +164,7 @@ export class manager extends AlgoManager {
 
   public re: RegExp
 
-  constructor(db: Database, agent: BskyAgent) {
+  constructor(db: Database, agent: AtpAgent) {
     super(db, agent)
     this.re = new RegExp(
       `^(?!.*\\b((swiss|french|italian|austrian) alps|mountain(s)?|dice)\\b).*\\b(${this.matchTerms.join(

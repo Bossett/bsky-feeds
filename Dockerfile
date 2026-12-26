@@ -18,5 +18,6 @@ COPY --from=build /app/dist ./dist
 COPY --from=deps /app/package.json .
 COPY --from=deps /app/yarn.lock .
 COPY --from=deps /app/node_modules ./node_modules
+ENV DOTENV_CONFIG_QUIET=true
 EXPOSE 3000
 CMD ["yarn","start"]

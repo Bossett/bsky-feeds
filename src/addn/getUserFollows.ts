@@ -1,10 +1,10 @@
-import { BskyAgent } from '@atproto/api'
+import { AtpAgent } from '@atproto/api'
 import resolveHandleToDID from './resolveHandleToDID'
 import limit from './rateLimit'
 
 const followCache = new Map<string, { date: number; follows: string[] }>()
 
-export const getUserFollows = async (user: string, agent: BskyAgent) => {
+export const getUserFollows = async (user: string, agent: AtpAgent) => {
   if (followCache.has(user)) {
     if (followCache.get(user)!.date > Date.now() - 1000 * 60 * 10) {
       return followCache.get(user)!.follows

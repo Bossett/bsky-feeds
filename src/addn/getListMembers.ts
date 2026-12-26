@@ -1,9 +1,9 @@
-import { BskyAgent } from '@atproto/api'
+import { AtpAgent } from '@atproto/api'
 import limit from './rateLimit'
 
 export const getListMembers = async (
   list: string,
-  agent: BskyAgent,
+  agent: AtpAgent,
 ): Promise<string[]> => {
   let total_retrieved = 1
   let current_cursor: string | undefined = undefined

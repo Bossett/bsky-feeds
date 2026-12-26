@@ -1,5 +1,5 @@
 import dotenv from 'dotenv'
-import { BskyAgent } from '@atproto/api'
+import { AtpAgent } from '@atproto/api'
 import { Post } from '../db/schema'
 
 import crypto from 'crypto'
@@ -8,7 +8,7 @@ import limit from './rateLimit'
 
 export const getPostsForUser = async (
   author: string,
-  agent: BskyAgent,
+  agent: AtpAgent,
 ): Promise<Post[]> => {
   dotenv.config()
 
@@ -36,9 +36,9 @@ export const getPostsForUser = async (
         uri: post_create.post?.uri,
         cid: post_create.post?.cid,
         author: author,
-        text: post_create.post?.record['text'],
-        replyParent: <string>post_create.reply?.parent.uri ?? null,
-        replyRoot: <string>post_create.reply?.root.uri ?? null,
+        text: <string>post_create.post?.record['text'],
+        replyParent: (<any>post_create.reply?.parent)?.uri ?? null,
+        replyRoot: (<any>post_create.reply?.root)?.uri ?? null,
         indexedAt:
           new Date(post_create.post?.indexedAt).getTime() ??
           new Date().getTime(),
