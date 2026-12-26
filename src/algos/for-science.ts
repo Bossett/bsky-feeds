@@ -9,6 +9,7 @@ import getPostsForUser from '../addn/getPostsForUser'
 import resoveDIDToHandle from '../addn/resolveDIDToHandle'
 import { Post } from '../db/schema'
 import dbClient from '../db/dbClient'
+import { makePostCursor } from '../db/postCursor'
 
 // max 15 chars
 export const shortname = 'for-science'
@@ -20,12 +21,14 @@ export const handler = async (ctx: AppContext, params: QueryParams) => {
     cursor: params.cursor,
   })
 
+  const pinPost = params.cursor === undefined && builder.length > 3
+  if (pinPost) builder.pop()
+
   const feed = builder.map((row) => ({
     post: row.uri,
   }))
 
-  if (feed.length > 3) {
-    feed.pop()
+  if (pinPost) {
     feed.splice(1, 0, {
       post: 'at://did:plc:hu2obebw3nhfj667522dahfg/app.bsky.feed.post/3kl33otd6ob2s',
     })
@@ -34,7 +37,7 @@ export const handler = async (ctx: AppContext, params: QueryParams) => {
   let cursor: string | undefined
   const last = builder.at(-1)
   if (last) {
-    cursor = `${new Date(last.indexedAt).getTime()}::${last.cid}`
+    cursor = makePostCursor(last)
   }
 
   return {

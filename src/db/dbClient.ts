@@ -1,13 +1,6 @@
-import {
-  Document,
-  Filter,
-  MongoClient,
-  ObjectId,
-  WithoutId,
-  SortDirection,
-} from 'mongodb'
+import { Document, Filter, MongoClient, ObjectId, WithoutId } from 'mongodb'
 import dotenv from 'dotenv'
-import { InvalidRequestError } from '@atproto/xrpc-server'
+import { postSort, postsAfterCursor } from './postCursor'
 
 dotenv.config()
 
@@ -187,7 +180,6 @@ class dbSingleton {
     mediaOnly = false,
     nsfwOnly = false,
     excludeNSFW = false,
-    sortOrder = -1,
   }: {
     tag: string
     limit?: number
@@ -195,12 +187,10 @@ class dbSingleton {
     mediaOnly?: boolean
     nsfwOnly?: boolean
     excludeNSFW?: boolean
-    sortOrder?: SortDirection
   }) {
-    let query: { indexedAt?: any; cid?: any; algoTags: string; $and?: any[] } =
-      {
-        algoTags: tag,
-      }
+    const query: { algoTags: string; $and?: any[] } = {
+      algoTags: tag,
+    }
 
     const conditions: any[] = []
 
@@ -231,14 +221,7 @@ class dbSingleton {
     }
 
     if (cursor !== undefined) {
-      const [indexedAt, cid] = cursor.split('::')
-      if (!indexedAt || !cid) {
-        throw new InvalidRequestError('malformed cursor')
-      }
-      const timeStr = new Date(parseInt(indexedAt, 10)).getTime()
-
-      query['indexedAt'] = { $lte: timeStr }
-      query['cid'] = { $ne: cid }
+      conditions.push(...postsAfterCursor(cursor))
     }
 
     if (conditions.length > 0) {
@@ -249,12 +232,7 @@ class dbSingleton {
       ?.db()
       .collection('post')
       .find(query)
-      .sort({
-        earliestCreatedIndexedAt: sortOrder,
-        createdAt: sortOrder,
-        indexedAt: sortOrder,
-        cid: -1,
-      })
+      .sort(postSort)
       .limit(limit)
       .toArray()
 

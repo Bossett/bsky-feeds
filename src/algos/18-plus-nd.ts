@@ -4,6 +4,7 @@ import { AlgoManager } from '../addn/algoManager'
 import dotenv from 'dotenv'
 import { Post } from '../db/schema'
 import dbClient from '../db/dbClient'
+import { makePostCursor } from '../db/postCursor'
 import getUserDetails from '../addn/getUserDetails'
 
 dotenv.config()
@@ -28,7 +29,7 @@ export const handler = async (ctx: AppContext, params: QueryParams) => {
   let cursor: string | undefined
   const last = builder.at(-1)
   if (last) {
-    cursor = `${new Date(last.indexedAt).getTime()}::${last.cid}`
+    cursor = makePostCursor(last)
   }
 
   return {

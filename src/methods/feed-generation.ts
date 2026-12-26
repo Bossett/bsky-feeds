@@ -10,7 +10,9 @@ const algoCache = new Map<string, { date: number; output: AlgoOutput }>()
 export default function (server: Server, ctx: AppContext) {
   server.app.bsky.feed.getFeedSkeleton(async ({ params, req, res }) => {
     const feedUri = new AtUri(params.feed)
-    const algo = algos[feedUri.rkey].handler
+    const algo = Object.hasOwn(algos, feedUri.rkey)
+      ? algos[feedUri.rkey]
+      : undefined
     if (
       //feedUri.hostname !== ctx.cfg.publisherDid ||
       feedUri.collection !== 'app.bsky.feed.generator' ||
@@ -22,7 +24,7 @@ export default function (server: Server, ctx: AppContext) {
       )
     }
 
-    const cacheAge = algos[feedUri.rkey].manager.cacheAge(params)
+    const cacheAge = algo.manager.cacheAge(params)
     if (cacheAge.valueOf() > 0) {
       res.setHeader('Cache-Control', `public, max-age=${cacheAge}`)
     } else {
@@ -53,7 +55,7 @@ export default function (server: Server, ctx: AppContext) {
     }
 
     if (body === undefined) {
-      body = await algo(ctx, params)
+      body = await algo.handler(ctx, params)
       algoCache.set(cacheKey, { date: Date.now(), output: body })
     }
     if (body.feed.length < params.limit) body.cursor = undefined
