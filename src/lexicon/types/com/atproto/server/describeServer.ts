@@ -1,25 +1,37 @@
 /**
  * GENERATED CODE - DO NOT MODIFY
  */
-import express from 'express'
-import { ValidationResult, BlobRef } from '@atproto/lexicon'
-import { lexicons } from '../../../../lexicons'
-import { isObj, hasProp } from '../../../../util'
+import { type ValidationResult, BlobRef } from '@atproto/lexicon'
 import { CID } from 'multiformats/cid'
-import { HandlerAuth } from '@atproto/xrpc-server'
+import { validate as _validate } from '../../../../lexicons.js'
+import {
+  type $Typed,
+  is$typed as _is$typed,
+  type OmitKey,
+} from '../../../../util.js'
 
-export interface QueryParams {}
+const is$typed = _is$typed,
+  validate = _validate
+const id = 'com.atproto.server.describeServer'
 
+export type QueryParams = {}
 export type InputSchema = undefined
 
 export interface OutputSchema {
+  /** If true, an invite code must be supplied to create an account on this instance. */
   inviteCodeRequired?: boolean
+  /** If true, a phone verification token must be supplied to create an account on this instance. */
+  phoneVerificationRequired?: boolean
+  /** Maximum size of a blob that can be uploaded via com.atproto.repo.uploadBlob, in bytes. */
+  blobUploadLimit?: number
+  /** List of domain suffixes that can be used in account handles. */
   availableUserDomains: string[]
   links?: Links
-  [k: string]: unknown
+  contact?: Contact
+  did: string
 }
 
-export type HandlerInput = undefined
+export type HandlerInput = void
 
 export interface HandlerSuccess {
   encoding: 'application/json'
@@ -33,31 +45,34 @@ export interface HandlerError {
 }
 
 export type HandlerOutput = HandlerError | HandlerSuccess
-export type HandlerReqCtx<HA extends HandlerAuth = never> = {
-  auth: HA
-  params: QueryParams
-  input: HandlerInput
-  req: express.Request
-  res: express.Response
-}
-export type Handler<HA extends HandlerAuth = never> = (
-  ctx: HandlerReqCtx<HA>,
-) => Promise<HandlerOutput> | HandlerOutput
 
 export interface Links {
+  $type?: 'com.atproto.server.describeServer#links'
   privacyPolicy?: string
   termsOfService?: string
-  [k: string]: unknown
 }
 
-export function isLinks(v: unknown): v is Links {
-  return (
-    isObj(v) &&
-    hasProp(v, '$type') &&
-    v.$type === 'com.atproto.server.describeServer#links'
-  )
+const hashLinks = 'links'
+
+export function isLinks<V>(v: V) {
+  return is$typed(v, id, hashLinks)
 }
 
-export function validateLinks(v: unknown): ValidationResult {
-  return lexicons.validate('com.atproto.server.describeServer#links', v)
+export function validateLinks<V>(v: V) {
+  return validate<Links & V>(v, id, hashLinks)
+}
+
+export interface Contact {
+  $type?: 'com.atproto.server.describeServer#contact'
+  email?: string
+}
+
+const hashContact = 'contact'
+
+export function isContact<V>(v: V) {
+  return is$typed(v, id, hashContact)
+}
+
+export function validateContact<V>(v: V) {
+  return validate<Contact & V>(v, id, hashContact)
 }
