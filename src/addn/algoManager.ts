@@ -43,22 +43,32 @@ export class AlgoManager {
       )
     }
 
-    await this.periodicTask()
+    await this.runPeriodicTask()
     if (!this.periodicIntervalId) {
-      this.periodicIntervalId = setInterval(() => {
-        console.log(`${this.name}: running ${task_inverval_mins}m task`)
-        try {
-          this.periodicTask()
-        } catch (e) {
-          console.log(`${this.name}: error running periodic task ${e.message}`)
-        }
-      }, task_inverval_mins * 60 * 1000)
+      this.periodicIntervalId = setInterval(
+        () => {
+          console.log(`${this.name}: running ${task_inverval_mins}m task`)
+          this.runPeriodicTask()
+        },
+        task_inverval_mins * 60 * 1000,
+      )
     }
 
     await this.start()
 
     this._isReady = true
     return this._isReady
+  }
+
+  private async runPeriodicTask() {
+    try {
+      await this.periodicTask()
+    } catch (e) {
+      console.error(
+        `${this.name}: error running periodic task`,
+        e?.message ?? e,
+      )
+    }
   }
 
   public async start() {

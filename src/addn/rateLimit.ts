@@ -11,6 +11,13 @@ const limit = async <T>(fn: () => Promise<T>, retries = 3): Promise<T> => {
   try {
     return await _limit(fn)
   } catch (error) {
+    if (error?.validationError && error?.responseBody) {
+      console.log(
+        `core: using unvalidated ${error.lexiconNsid} response: ${error.validationError.message}`,
+      )
+      return { success: true, headers: {}, data: error.responseBody } as T
+    }
+
     if (retries > 0) {
       console.log(`${error} - retrying limited call:\n${fn.toString()}`)
       const delay = (ms: number) => new Promise((res) => setTimeout(res, ms))
